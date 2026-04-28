@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link
+      href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.boxicons.com/3.0.8/fonts/filled/boxicons-filled.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.boxicons.com/3.0.8/fonts/brands/boxicons-brands.min.css"
+      rel="stylesheet"
+    />
+    <script
+      src="https://kit.fontawesome.com/372a299303.js"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="WorthIt — A Subscription Value Tracker"
+    />
+    <meta
+      property="og:description"
+      content="Track and analyze the value of your subscriptions."
+    />
+    <title>WorthIt — A Subscription Value Tracker</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="shortcut icon" href="/assets/favicon.ico" type="image/x-icon" />
+  </head>
+  <body>
+    <!-- Mobile sidebar toggle -->
+    <button class="sidebar_toggle" id="sidebar_toggle" aria-label="Open menu">
+      <i class="bx bx-menu"></i>
+    </button>
+    <!-- Sidebar backdrop (mobile) -->
+    <div class="sidebar_backdrop" id="sidebar_backdrop"></div>
+
+    <div class="main">
+      <!-- ═══ SIDEBAR ════════════════════════════════════════════ -->
+      <div class="side">
+        <div class="logo_area">
+          <img
+            class="logo"
+            src="/assets/logo_noborder.png"
+            alt="WorthIt Logo"
+          />
+          <h1 class="text">WorthIt</h1>
+        </div>
+
+        <div class="navigation_box">
+          <ul>
+            <li class="active" id="home">
+              <i class="bx bx-home-alt-2"></i>Home
+            </li>
+            <li id="subscriptions">
+              <i class="bx bx-credit-card"></i>Subscriptions
+            </li>
+            <li id="analytics"><i class="bx bx-bar-chart"></i>Analytics</li>
+            <li id="billing_cycles">
+              <i class="bx bx-calendar-alt"></i>Billing Cycles
+            </li>
+            <li id="transactions"><i class="bx bx-receipt"></i>Transactions</li>
+            <li id="usage_logs"><i class="bx bx-timer"></i>Usage Logs</li>
+            <li id="budget"><i class="bx bx-wallet"></i>Budget</li>
+            <li id="settings"><i class="bx bx-cog"></i>Settings</li>
+            <li id="about"><i class="bx bx-info-circle"></i>About</li>
+          </ul>
+        </div>
+
+        <div class="profile_area" id="profile_area">
+          <div class="profile_bundle">
+            <div class="profile_avatar" id="profile_avatar_wrap">
+              <img
+                class="profile_img"
+                id="profile_img"
+                src="/assets/user.png"
+                alt="Avatar"
+              />
+            </div>
+            <span class="profile_name" id="profile_name">Loading…</span>
+          </div>
+          <button class="profile_logout" id="btn_logout" title="Log out">
+            <i
+              class="bx bx-arrow-out-left-square-half"
+              style="color: #da1b1b"
+            ></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ═══ MAIN CONTENT ════════════════════════════════════════ -->
+      <div class="content" id="content">
+        <!-- Filled by JS via /api/{panel} -->
+        <div class="loading_state">
+          <div class="loader_arc"></div>
+          <p>Loading…</p>
+        </div>
+      </div>
+    </div>
+    <!-- /.main -->
+
+    <!-- ═══ LOGIN OVERLAY ════════════════════════════════════════ -->
+    <div class="login_overlay" id="login_overlay">
+      <div class="login_panel">
+        <div class="login_box">
+          <div class="login_logo">
+            <img src="/assets/logo_noborder.png" alt="WorthIt" />
+            <h2>WorthIt</h2>
+          </div>
+          <div class="login_text">
+            <p>Sign in or create an account to get started.</p>
+          </div>
+          <div class="login_options">
+            <button class="login_button active" id="tab_login">Login</button>
+            <button class="register_button" id="tab_register">Register</button>
+          </div>
+          <div class="login_content">
+            <!-- Login Form -->
+            <div class="login_form" id="login_form">
+              <input
+                id="login_email"
+                type="email"
+                placeholder="Email address"
+                autocomplete="email"
+              />
+              <input
+                id="login_password"
+                type="password"
+                placeholder="Password"
+                autocomplete="current-password"
+              />
+              <span class="error_message" id="login_error"></span>
+              <button class="submit_login" id="btn_login">Login</button>
+            </div>
+            <!-- Register Form -->
+            <div class="register_form hidden_form" id="register_form">
+              <input
+                id="reg_username"
+                type="text"
+                placeholder="Display name"
+                autocomplete="username"
+              />
+              <input
+                id="reg_email"
+                type="email"
+                placeholder="Email address"
+                autocomplete="email"
+              />
+              <input
+                id="reg_password"
+                type="password"
+                placeholder="Password (min 6 chars)"
+                autocomplete="new-password"
+              />
+              <input
+                id="reg_confirm"
+                type="password"
+                placeholder="Confirm password"
+                autocomplete="new-password"
+              />
+              <span class="error_message" id="register_error"></span>
+              <button class="submit_login" id="btn_register">
+                Create Account
+              </button>
+            </div>
+            <span class="or_separator">OR</span>
+            <button class="discord" id="btn_discord_login">
+              <i class="fa-brands fa-discord"></i> Continue with Discord
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ADD / EDIT SUBSCRIPTION POPUP ═══════════════════════ -->
+    <div class="popup_bg hidden" id="popup_sub">
+      <div class="popup">
+        <div class="popup_header">
+          <h3 id="popup_sub_title">Add Subscription</h3>
+          <button class="popup_close" id="popup_sub_close">
+            <i class="bx bx-x"></i>
+          </button>
+        </div>
+        <div class="popup_content">
+          <input type="hidden" id="sub_edit_id" value="" />
+          <div class="form_grid">
+            <div class="vert_stack">
+              <label>Name *</label>
+              <input
+                id="sub_name"
+                type="text"
+                placeholder="e.g. Netflix"
+                maxlength="100"
+              />
+            </div>
+            <div class="vert_stack">
+              <label>Category *</label>
+              <select id="sub_category"></select>
+            </div>
+            <div class="vert_stack">
+              <label>Cost *</label>
+              <input
+                id="sub_cost"
+                type="number"
+                placeholder="9.99"
+                min="0.01"
+                step="0.01"
+              />
+            </div>
+            <div class="vert_stack">
+              <label>Currency</label>
+              <select id="sub_currency">
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+                <option value="PKR">PKR</option>
+                <option value="CAD">CAD</option>
+                <option value="AUD">AUD</option>
+              </select>
+            </div>
+            <div class="vert_stack">
+              <label>Billing Cycle *</label>
+              <select id="sub_cycle">
+                <option value="Monthly">Monthly</option>
+                <option value="Annual">Annual</option>
+                <option value="Quarterly">Quarterly</option>
+                <option value="Semi-Annual">Semi-Annual</option>
+                <option value="Weekly">Weekly</option>
+                <option value="Daily">Daily</option>
+              </select>
+            </div>
+            <div class="vert_stack">
+              <label>Status</label>
+              <select id="sub_status">
+                <option value="Active">Active</option>
+                <option value="Paused">Paused</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+            <div class="vert_stack">
+              <label>Renewal Date *</label>
+              <input id="sub_renewal" type="date" />
+            </div>
+            <div class="vert_stack vert_stack_full">
+              <label>Note</label>
+              <input
+                id="sub_note"
+                type="text"
+                placeholder="Optional note…"
+                maxlength="200"
+              />
+            </div>
+          </div>
+          <span class="error_message" id="sub_error"></span>
+          <button class="popup_submit" id="btn_sub_submit">
+            <i class="bx bx-check-circle"></i> Save
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ADD USAGE LOG POPUP ═══════════════════════════════════ -->
+    <div class="popup_bg hidden" id="popup_usage">
+      <div class="popup">
+        <div class="popup_header">
+          <h3>Log Usage Session</h3>
+          <button class="popup_close" id="popup_usage_close">
+            <i class="bx bx-x"></i>
+          </button>
+        </div>
+        <div class="popup_content">
+          <input type="hidden" id="usage_sub_id" />
+          <div class="form_grid">
+            <div class="vert_stack">
+              <label>Duration (minutes) *</label>
+              <input
+                id="usage_duration"
+                type="number"
+                placeholder="60"
+                min="1"
+              />
+            </div>
+            <div class="vert_stack">
+              <label>Date *</label>
+              <input id="usage_date" type="date" />
+            </div>
+          </div>
+          <span class="error_message" id="usage_error"></span>
+          <button class="popup_submit" id="btn_usage_submit">
+            <i class="bx bx-check-circle"></i> Save
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ VIEW USAGE DETAIL POPUP ══════════════════════════════ -->
+    <div class="popup_bg hidden" id="popup_usage_detail">
+      <div class="popup popup_wide">
+        <div class="popup_header">
+          <h3 id="popup_usage_detail_title">Usage History</h3>
+          <button class="popup_close" id="popup_usage_detail_close">
+            <i class="bx bx-x"></i>
+          </button>
+        </div>
+        <div class="popup_content" id="popup_usage_detail_content">
+          <p class="muted">Loading…</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ CONFIRM DIALOG ════════════════════════════════════════ -->
+    <div class="popup_bg hidden" id="popup_confirm">
+      <div class="popup popup_sm">
+        <div class="popup_header">
+          <h3 id="confirm_title">Confirm</h3>
+          <button class="popup_close" id="popup_confirm_close">
+            <i class="bx bx-x"></i>
+          </button>
+        </div>
+        <div class="popup_content">
+          <p id="confirm_msg"></p>
+          <div class="confirm_actions">
+            <button class="popup_submit destructive" id="btn_confirm_yes">
+              Confirm
+            </button>
+            <button class="popup_submit ghost" id="btn_confirm_no">
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/script.js"></script>
+  </body>
+</html>
